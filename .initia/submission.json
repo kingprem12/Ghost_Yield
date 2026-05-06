@@ -1,0 +1,12 @@
+{
+  "project_name": "Ghost Yield",
+  "repo_url": "https://github.com/ssachin520280/my-initia-project",
+  "commit_sha": "56cde21667b20c4ac70fad37c52803feaa356543",
+  "rollup_chain_id": "ghost-yield",
+  "deployed_address": "0x717ec1BfBc56c19fE4635f2Ed9a0bE598e21bE28",
+  "vm": "evm",
+  "native_feature": "auto-signing",
+  "core_logic_path": "ghost-yield-contract/src/GhostYieldVault.sol",
+  "native_feature_frontend_path": "frontend/app/page.tsx",
+  "demo_video_url": "https://www.youtube.com/watch?v=_OXf9lVz0ns"
+}
