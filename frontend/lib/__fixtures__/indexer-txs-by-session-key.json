@@ -1,0 +1,222 @@
+{
+  "txs": [
+    {
+      "txhash": "B737F6157DB2CEEF6A641A7107F0119B41F59C7A4705792137A31295CD825DE2",
+      "height": "2298",
+      "codespace": "",
+      "code": 0,
+      "data": "12350A332F636F736D6F732E6665656772616E742E763162657461312E4D73675265766F6B65416C6C6F77616E6365526573706F6E736512290A272F636F736D6F732E617574687A2E763162657461312E4D73675265766F6B65526573706F6E7365",
+      "raw_log": "",
+      "info": "",
+      "gas_wanted": "62634",
+      "gas_used": "41418",
+      "tx": {
+        "body": {
+          "memo": "",
+          "messages": [
+            {
+              "@type": "/cosmos.feegrant.v1beta1.MsgRevokeAllowance",
+              "grantee": "init1hzasek4q2zuu3l479ax3mpk044zfjvdjg674hk",
+              "granter": "init1e2mz4ldwgvplhele3adhf9dtnzz63j35ka48kx"
+            },
+            {
+              "@type": "/cosmos.authz.v1beta1.MsgRevoke",
+              "grantee": "init1hzasek4q2zuu3l479ax3mpk044zfjvdjg674hk",
+              "granter": "init1e2mz4ldwgvplhele3adhf9dtnzz63j35ka48kx",
+              "msg_type_url": "/minievm.evm.v1.MsgCall"
+            }
+          ],
+          "timeout_height": "0",
+          "extension_options": [],
+          "non_critical_extension_options": []
+        },
+        "auth_info": {
+          "fee": {
+            "payer": "",
+            "amount": [
+              {
+                "denom": "GAS",
+                "amount": "940"
+              }
+            ],
+            "granter": "",
+            "gas_limit": "62634"
+          },
+          "tip": null,
+          "signer_infos": [
+            {
+              "sequence": "4",
+              "mode_info": {
+                "single": {
+                  "mode": "SIGN_MODE_EIP_191"
+                }
+              },
+              "public_key": {
+                "key": "A7xuff0kyQahUJ12+LKaVIl4RTzD+GwQo5b1rSOu11X2",
+                "@type": "/initia.crypto.v1beta1.ethsecp256k1.PubKey"
+              }
+            }
+          ]
+        },
+        "signatures": [
+          "qaLcBE36yhgb4jlPGrSd9TlJcTGL9j+v9ggyQO12lAo2Cx5CPmywCdVt/qa6k9y4vtbJykZci6nFO+W0Gr/t6A=="
+        ]
+      },
+      "timestamp": "2026-12-02T10:59:13.792573Z"
+    },
+    {
+      "txhash": "9C24205E74253FE92D786167CCAEC9BB896192A214F05D60754C1EA3A42491DF",
+      "height": "2291",
+      "codespace": "",
+      "code": 0,
+      "data": "12AD030A252F636F736D6F732E617574687A2E763162657461312E4D736745786563526573706F6E73651283030A80030A4230783030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303061643061313135323933376212B9020A2A307839634136303945453536373532313235363141373163316235396446394138313344433843363532124230783832306365613432653835313763663165633664346539646239333930393235356630376334356637656230613763376235613066386264636663326535626612423078303030303030303030303030303030303030303030303030636162363261666461653433303366626537663938663562373439356162393838356138636133341A820130783030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303061643061313135323933376230303030303030303030303030303030303030303030303030303030303030303030303030303030303030303032316531396531373663346333393239333762",
+      "raw_log": "",
+      "info": "",
+      "gas_wanted": "204171",
+      "gas_used": "143392",
+      "tx": {
+        "body": {
+          "memo": "",
+          "messages": [
+            {
+              "msgs": [
+                {
+                  "@type": "/minievm.evm.v1.MsgCall",
+                  "input": "0x284dac23000000000000000000000000cab62afdae4303fbe7f98f5b7495ab9885a8ca34",
+                  "value": "0",
+                  "sender": "init1e2mz4ldwgvplhele3adhf9dtnzz63j35ka48kx",
+                  "auth_list": [],
+                  "access_list": [],
+                  "contract_addr": "0x9cA609EE5675212561A71c1b59dF9A813DC8C652"
+                }
+              ],
+              "@type": "/cosmos.authz.v1beta1.MsgExec",
+              "grantee": "init1hzasek4q2zuu3l479ax3mpk044zfjvdjg674hk"
+            }
+          ],
+          "timeout_height": "0",
+          "extension_options": [],
+          "non_critical_extension_options": []
+        },
+        "auth_info": {
+          "fee": {
+            "payer": "",
+            "amount": [
+              {
+                "denom": "GAS",
+                "amount": "3063"
+              }
+            ],
+            "granter": "init1e2mz4ldwgvplhele3adhf9dtnzz63j35ka48kx",
+            "gas_limit": "204171"
+          },
+          "tip": null,
+          "signer_infos": [
+            {
+              "sequence": "0",
+              "mode_info": {
+                "single": {
+                  "mode": "SIGN_MODE_EIP_191"
+                }
+              },
+              "public_key": {
+                "key": "A8xHEeIuhw96/zoKtJM8oP+Q/4k2Cqgj/d1P7nScQHlP",
+                "@type": "/initia.crypto.v1beta1.ethsecp256k1.PubKey"
+              }
+            }
+          ]
+        },
+        "signatures": [
+          "oU380kM0rBqQi2br9Y4pX9YjoroJN/aLJareVc50d25tvBybeXqbn7x7EanLk/1ISilezqIjG9i0o0m7x68iWw=="
+        ]
+      },
+      "timestamp": "2026-12-02T10:59:01.429359Z"
+    },
+    {
+      "txhash": "FD4C105CB651A39BF14B721E4DCD8A23FD1C620D9A092697CEB72354E11D1EC2",
+      "height": "2289",
+      "codespace": "",
+      "code": 0,
+      "data": "12340A322F636F736D6F732E6665656772616E742E763162657461312E4D73674772616E74416C6C6F77616E6365526573706F6E736512280A262F636F736D6F732E617574687A2E763162657461312E4D73674772616E74526573706F6E7365",
+      "raw_log": "",
+      "info": "",
+      "gas_wanted": "114435",
+      "gas_used": "78363",
+      "tx": {
+        "body": {
+          "memo": "",
+          "messages": [
+            {
+              "@type": "/cosmos.feegrant.v1beta1.MsgGrantAllowance",
+              "grantee": "init1hzasek4q2zuu3l479ax3mpk044zfjvdjg674hk",
+              "granter": "init1e2mz4ldwgvplhele3adhf9dtnzz63j35ka48kx",
+              "allowance": {
+                "@type": "/cosmos.feegrant.v1beta1.AllowedMsgAllowance",
+                "allowance": {
+                  "@type": "/cosmos.feegrant.v1beta1.BasicAllowance",
+                  "expiration": "2026-12-02T11:08:59.587Z",
+                  "spend_limit": []
+                },
+                "allowed_messages": [
+                  "/cosmos.authz.v1beta1.MsgExec"
+                ]
+              }
+            },
+            {
+              "@type": "/cosmos.authz.v1beta1.MsgGrant",
+              "grant": {
+                "expiration": "2026-12-02T11:08:59.587Z",
+                "authorization": {
+                  "msg": "/minievm.evm.v1.MsgCall",
+                  "@type": "/cosmos.authz.v1beta1.GenericAuthorization"
+                }
+              },
+              "grantee": "init1hzasek4q2zuu3l479ax3mpk044zfjvdjg674hk",
+              "granter": "init1e2mz4ldwgvplhele3adhf9dtnzz63j35ka48kx"
+            }
+          ],
+          "timeout_height": "0",
+          "extension_options": [],
+          "non_critical_extension_options": []
+        },
+        "auth_info": {
+          "fee": {
+            "payer": "",
+            "amount": [
+              {
+                "denom": "GAS",
+                "amount": "1717"
+              }
+            ],
+            "granter": "",
+            "gas_limit": "114435"
+          },
+          "tip": null,
+          "signer_infos": [
+            {
+              "sequence": "3",
+              "mode_info": {
+                "single": {
+                  "mode": "SIGN_MODE_EIP_191"
+                }
+              },
+              "public_key": {
+                "key": "A7xuff0kyQahUJ12+LKaVIl4RTzD+GwQo5b1rSOu11X2",
+                "@type": "/initia.crypto.v1beta1.ethsecp256k1.PubKey"
+              }
+            }
+          ]
+        },
+        "signatures": [
+          "hSlTMgQOTbnIZB4Q30fqhXL1MjVASh4gDSkH/amf9N0RBxelLnExwE+b4nGpwK7w2pkW4CkXbMJ6nNnehHvvCQ=="
+        ]
+      },
+      "timestamp": "2026-12-02T10:59:00.539641Z"
+    }
+  ],
+  "pagination": {
+    "previous_key": null,
+    "next_key": "eyJzZXF1ZW5jZSI6MTE4fQ==",
+    "total": "3"
+  }
+}

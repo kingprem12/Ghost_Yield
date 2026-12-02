@@ -1,0 +1,66 @@
+# Every check that doesn't need a live chain. The browser journey (Playwright) and the on-chain
+# integration test need a running minievm rollup, so they run locally: see TESTING.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    name: Contracts
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ghost-yield-contract
+    steps:
+      - uses: actions/checkout@v5
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - name: Formatting
+        run: forge fmt --check
+      - name: Lint
+        run: forge lint
+      - name: Unit, fuzz and invariant tests
+        run: forge test
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      # The ABI drift test compares lib/abi/*.ts with these artifacts and is skipped without them.
+      - name: Build contract artifacts
+        working-directory: ghost-yield-contract
+        run: forge build
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit and component tests
+        run: npm test
+      # There is no .env.local here, so this also proves the app builds without configuration
+      # and renders the list of missing settings instead of crashing.
+      - name: Production build
+        run: npm run build

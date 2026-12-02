@@ -1,0 +1,23 @@
+{
+  "allowances": [
+    {
+      "granter": "init1t60ns3suuj4qkq7xfmgenxtpzts8ztdzmz07r9",
+      "grantee": "init1gjsu2y8tr9r9cmk9yn43l6ftsjsqgemeed8s6x",
+      "allowance": {
+        "@type": "/cosmos.feegrant.v1beta1.AllowedMsgAllowance",
+        "allowance": {
+          "@type": "/cosmos.feegrant.v1beta1.BasicAllowance",
+          "spend_limit": [],
+          "expiration": "2026-12-02T11:10:37Z"
+        },
+        "allowed_messages": [
+          "/cosmos.authz.v1beta1.MsgExec"
+        ]
+      }
+    }
+  ],
+  "pagination": {
+    "next_key": null,
+    "total": "1"
+  }
+}

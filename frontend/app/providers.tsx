@@ -1,103 +1,89 @@
 "use client";
 
-import {
-  type ComponentType,
-  type PropsWithChildren,
-  type ReactNode,
-  useEffect,
-} from "react";
+import { useEffect, useState, type PropsWithChildren } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  InterwovenKitProvider,
-  TESTNET,
-  injectStyles,
-} from "@initia/interwovenkit-react";
+import { InterwovenKitProvider, TESTNET, injectStyles } from "@initia/interwovenkit-react";
 import InterwovenKitStyles from "@initia/interwovenkit-react/styles.js";
 import type { Chain } from "@initia/initia-registry-types";
 import { WagmiProvider, createConfig, http } from "wagmi";
 import { mainnet } from "wagmi/chains";
+import type { AppConfig } from "@/lib/config";
+import { configResult } from "@/lib/config";
+import { AppProvider } from "@/hooks/use-app";
+import { TxProvider } from "@/hooks/use-tx";
+import { ConfigProblems } from "@/components/config-problems";
 
-const InterwovenKitProviderAny = InterwovenKitProvider as ComponentType<{
-  children: ReactNode;
-  [key: string]: unknown;
-}>;
-
-const queryClient = new QueryClient();
-
+// InterwovenKit signs Cosmos transactions with an EVM wallet through wagmi. The wagmi chain is
+// only used for the wallet connection; transactions go to the rollup configured below.
 const wagmiConfig = createConfig({
   chains: [mainnet],
-  transports: {
-    [mainnet.id]: http(),
-  },
+  transports: { [mainnet.id]: http() },
 });
 
-const chainId = process.env.NEXT_PUBLIC_CHAIN_ID ?? "ghost-yield";
-const rpcUrl = process.env.NEXT_PUBLIC_RPC_URL ?? "http://127.0.0.1:26657";
-const restUrl = process.env.NEXT_PUBLIC_REST_URL ?? "http://127.0.0.1:1317";
-const indexerUrl =
-  process.env.NEXT_PUBLIC_INDEXER_URL ?? "http://127.0.0.1:8080";
-const jsonRpcUrl =
-  process.env.NEXT_PUBLIC_JSON_RPC_URL ?? "http://127.0.0.1:8545";
-const nativeDenom = process.env.NEXT_PUBLIC_NATIVE_DENOM ?? "GAS";
-
-const customChain = {
-  chain_id: chainId,
-  chain_name: "ghost-yield",
-  pretty_name: "Ghost Yield Local",
-  network_type: "testnet",
-  bech32_prefix: "init",
-  fees: {
-    fee_tokens: [
-      {
-        denom: nativeDenom,
-        fixed_min_gas_price: 0.015,
-        low_gas_price: 0,
-        average_gas_price: 0,
-        high_gas_price: 0,
-      },
-    ],
-  },
-  staking: {
-    staking_tokens: [{ denom: nativeDenom }],
-  },
-  native_assets: [
-    {
-      denom: nativeDenom,
-      name: nativeDenom,
-      symbol: nativeDenom,
-      decimals: 18,
-      metadata: "",
+/** Registry entry for the local rollup, so InterwovenKit can sign and broadcast to it. */
+function toRegistryChain(config: AppConfig): Chain {
+  return {
+    chain_id: config.chainId,
+    chain_name: config.chainId,
+    pretty_name: "Ghost Yield Local",
+    network_type: "testnet",
+    bech32_prefix: "init",
+    fees: {
+      fee_tokens: [
+        {
+          denom: config.nativeDenom,
+          fixed_min_gas_price: config.gasPrice,
+          low_gas_price: config.gasPrice,
+          average_gas_price: config.gasPrice,
+          high_gas_price: config.gasPrice,
+        },
+      ],
     },
-  ],
-  apis: {
-    rpc: [{ address: rpcUrl }],
-    rest: [{ address: restUrl }],
-    indexer: [{ address: indexerUrl }],
-    "json-rpc": [{ address: jsonRpcUrl }],
-  },
-  metadata: {
-    is_l1: false,
-    minitia: { type: "minievm", version: "1" },
-  },
-} as unknown as Chain;
+    staking: { staking_tokens: [{ denom: config.nativeDenom }] },
+    apis: {
+      rpc: [{ address: config.rpcUrl }],
+      rest: [{ address: config.restUrl }],
+      ...(config.indexerUrl ? { indexer: [{ address: config.indexerUrl }] } : {}),
+      "json-rpc": [{ address: config.jsonRpcUrl }],
+    },
+    // InterwovenKit takes symbols and decimals from here; without it, fees show as bare base units.
+    metadata: { is_l1: false, assetlist: "/assetlist.json", minitia: { type: "minievm", version: "1" } },
+  } satisfies Chain;
+}
 
 export function Providers({ children }: PropsWithChildren) {
+  const [queryClient] = useState(
+    () => new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } }),
+  );
+
   useEffect(() => {
     injectStyles(InterwovenKitStyles);
   }, []);
 
+  if (!configResult.ok) return <ConfigProblems problems={configResult.problems} />;
+  const config = configResult.config;
+  const chain = toRegistryChain(config);
+
   return (
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
-        <InterwovenKitProviderAny
+        <InterwovenKitProvider
           {...TESTNET}
-          defaultChainId={customChain.chain_id}
-          customChain={customChain}
-          customChains={[customChain]}
-          enableAutoSign={true}
+          defaultChainId={config.chainId}
+          customChain={chain}
+          // Ghost Operator sessions get a minievm CallAuthorization for the vault only, so the
+          // chain rejects anything the session key signs for another contract (tokens, GAS's
+          // ERC-20). Without this, InterwovenKit grants MsgCall on every contract.
+          autoSignGrantPolicy={{ [config.chainId]: { authorization: { kind: "evm", contracts: [config.vaultAddress] } } }}
+          // Keep the session key in memory only. InterwovenKit's default persists it in browser
+          // storage ("Stay connected"); a reload here ends the key, and its grant simply expires.
+          autoSignStorage="memory"
+          theme="light"
         >
-          {children}
-        </InterwovenKitProviderAny>
+          <AppProvider config={config}>
+            <TxProvider>{children}</TxProvider>
+          </AppProvider>
+        </InterwovenKitProvider>
       </QueryClientProvider>
     </WagmiProvider>
   );

@@ -2,5 +2,20 @@
 src = "src"
 out = "out"
 libs = ["lib"]
+test = "test"
+solc_version = "0.8.30"
+evm_version = "prague" # matches the minievm chain config (Prague enabled at genesis)
+optimizer = true
+optimizer_runs = 200
 
-# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
+[fuzz]
+runs = 1000
+
+[invariant]
+runs = 256
+depth = 64
+fail_on_revert = false
+
+[lint]
+# forge-std style lints are noisy for test helpers; keep src/ clean instead.
+exclude_lints = ["mixed-case-function", "mixed-case-variable"]

@@ -1,3 +1,6 @@
+# Local agent tooling (the whole directory, including .agents/skills/*/references)
 .agents
-.agents\skills\initia-appchain-dev\references\*
 .playwright-mcp
+
+# OS files
+.DS_Store
